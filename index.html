@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配微信手机屏幕 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT & ZYQ 的专属贺卡</title>
+    <style>
+        /* 页面样式美化 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #fdf2f8 0%, #fef7fb 100%); /* 渐变背景，可修改颜色 */
+            font-family: "Microsoft YaHei", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card h1 {
+            color: #e53e3e; /* 标题颜色 */
+            font-size: 28px;
+            margin-bottom: 20px;
+            animation: fadeIn 2s; /* 标题淡入动画 */
+        }
+        .greeting {
+            color: #4a5568; /* 祝福语颜色 */
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        /* 计时区样式 */
+        .timer {
+            background: #fef7fb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .timer-title {
+            color: #9f7aea; /* 计时标题颜色 */
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .time-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .signature {
+            color: #718096;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        /* 淡入动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 自定义内容1：贺卡标题 -->
+        <h1>致 CT & ZYQ 的专属纪念</h1>
+        
+        <!-- 自定义内容2：祝福语 -->
+        <div class="greeting">
+            从相遇的那一刻起，<br>
+            每一秒都值得珍藏，<br>
+            愿我们的故事，未完待续...
+        </div>
+        
+        <!-- 计时区域（自动计算+动态更新） -->
+        <div class="timer">
+            <div class="timer-title">我们已相识</div>
+            <div class="time-display" id="loveTimer"></div>
+        </div>
+        
+        <!-- 自定义内容3：签名 -->
+        <div class="signature">—— 永远的我们 ——</div>
+    </div>
+
+    <script>
+        // 自定义内容4：设置相识起始时间（格式：年, 月-1, 日, 时, 分, 秒）
+        // 注意：月份是0-11，比如1月写0，12月写11
+        const meetDate = new Date(2023, 5, 15, 14, 30, 0); // 示例：2023年6月15日14:30:00
+        
+        // 时间格式化函数（补零，比如9秒显示为09秒）
+        function formatTime(unit) {
+            return unit < 10 ? '0' + unit : unit;
+        }
+        
+        // 计算并更新相识时间
+        function updateTimer() {
+            const now = new Date();
+            const timeDiff = now.getTime() - meetDate.getTime(); // 毫秒差
+            
+            // 转换为天、时、分、秒
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            // 显示到页面
+            document.getElementById('loveTimer').textContent = 
+                `${days} 天 ${formatTime(hours)} 时 ${formatTime(minutes)} 分 ${formatTime(seconds)} 秒`;
+        }
+        
+        // 页面加载时立即执行一次，之后每秒更新一次
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
